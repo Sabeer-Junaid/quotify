@@ -1,7 +1,8 @@
 // script.js
 
 //API endpoints
-const apiUrl = "https://api.quotable.io/random";
+const apiUrl = "https://thequoteshub.com/api/";
+("https://api.quotable.io/random");
 "https://quoteapi.com/api/v1/quote?limit=1",
   "https://theysaidso.com/api/quote-of-the-day",
   "https://goodreads.com/api/quotes/random_key",
@@ -12,7 +13,9 @@ function getQuote() {
   fetch(apiUrl)
     .then((response) => response.json())
     .then((data) => {
-      const quote = data.content;
+      console.log(data["text"]);
+      const quote = data.content || data["text"];
+
       const author = data.author;
       displayQuote(quote, author);
     })
