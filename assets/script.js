@@ -16,6 +16,9 @@ function getQuote() {
       console.log(data["text"]);
       const quote = data.content || data["text"];
 
+      console.log(data["text"]);
+      const quote = data.content || data["text"];
+
       const author = data.author;
       displayQuote(quote, author);
     })
