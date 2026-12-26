@@ -81,8 +81,8 @@ A simple and elegant quote generator website that displays random inspirational 
    * A button to fetch and display a new random quote without refreshing the page.
 
 3. #### API Integration
-   * Fetch quotes from a public quotes API for a diverse collection of quotes.
-   * Handle API errors gracefully, with fallback quotes if the API call fails.
+   * The English page requests a random quote from [DummyJSON](https://dummyjson.com/docs/quotes) on page load and when you select the new quote button.
+   * If the request fails, takes longer than five seconds or returns an incomplete quote, the page cycles through local Quotify lines. The next click retries the API.
 
 4. #### Responsive Design
    * Ensure the layout is responsive and looks good on all devices (desktops, tablets, and mobile phones).

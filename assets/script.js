@@ -1,22 +1,36 @@
-// script.js
+// The English page uses a browser-accessible API and can still work offline.
+const apiUrl = "https://dummyjson.com/quotes/random";
+const generateButton = document.getElementById("generate-btn");
+const fallbackQuotes = [
+  "A small first draft gives tomorrow something to improve.",
+  "Make the next step small enough to take today.",
+  "A careful question can save a week of guessing.",
+];
+let nextFallback = Math.floor(Math.random() * fallbackQuotes.length);
 
-//API endpoints
-const apiUrl = "https://api.quotable.io/random";
-"https://quoteapi.com/api/v1/quote?limit=1",
-  "https://theysaidso.com/api/quote-of-the-day",
-  "https://goodreads.com/api/quotes/random_key",
-  "https://brainyquote.com/api/quote/random";
+async function getQuote() {
+  generateButton.disabled = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch(apiUrl, { signal: controller.signal });
+    if (!response.ok) throw new Error(`Quote request failed (${response.status})`);
 
-// Function to fetch a random quote
-function getQuote() {
-  fetch(apiUrl)
-    .then((response) => response.json())
-    .then((data) => {
-      const quote = data.content;
-      const author = data.author;
-      displayQuote(quote, author);
-    })
-    .catch((error) => console.error("Error fetching quote:", error));
+    const { quote, author } = await response.json();
+    if (
+      typeof quote !== "string" || !quote.trim() ||
+      typeof author !== "string" || !author.trim()
+    ) {
+      throw new Error("Incomplete quote response");
+    }
+    displayQuote(quote.trim(), author.trim());
+  } catch {
+    displayQuote(fallbackQuotes[nextFallback], "Quotify");
+    nextFallback = (nextFallback + 1) % fallbackQuotes.length;
+  } finally {
+    clearTimeout(timeout);
+    generateButton.disabled = false;
+  }
 }
 
 // Function to display the quote
@@ -28,7 +42,7 @@ function displayQuote(quote, author) {
 }
 
 // Add event listener to generate button
-document.getElementById("generate-btn").addEventListener("click", getQuote);
+generateButton.addEventListener("click", getQuote);
 
 // Fetch a quote on page load
 getQuote();
